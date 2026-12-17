@@ -1,0 +1,129 @@
+/* Dashboard specific styles */
+.dashboard {
+  max-width: 1400px;
+}
+
+/* Approval progress bar */
+.approval-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 20px 0;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #94a3b8;
+}
+
+.progress-dot.completed {
+  background: var(--success);
+  color: #fff;
+}
+
+.progress-dot.current {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.progress-dot.rejected {
+  background: var(--danger);
+  color: #fff;
+}
+
+.progress-line {
+  width: 40px;
+  height: 2px;
+  background: #e2e8f0;
+}
+
+.progress-line.completed {
+  background: var(--success);
+}
+
+/* ===== Sidebar brand mark (replaces logo images) ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #80011f, #a8334d);
+  color: #fff;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logo-title {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.logo-subtitle {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.sidebar.collapsed .logo {
+  justify-content: center;
+}
+
+/* ===== Admin dashboard welcome line ===== */
+.admin-welcome {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin: -10px 0 20px;
+}
+
+.admin-welcome strong {
+  color: var(--text-primary);
+}
+
+/* ===== Print header brand mark (replaces print logo image) ===== */
+.print-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #80011f, #a8334d);
+  color: #fff;
+  font-size: 20px;
+  margin-bottom: 10px;
+}

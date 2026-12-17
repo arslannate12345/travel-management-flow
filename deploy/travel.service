@@ -1,0 +1,26 @@
+# Systemd unit for the Prior Approval Travel backend (gunicorn)
+# Install as:  /etc/systemd/system/travel.service
+# Then:        sudo systemctl daemon-reload && sudo systemctl enable --now travel
+
+[Unit]
+Description=Prior Approval Travel - Django backend (gunicorn)
+After=network.target
+
+[Service]
+Type=notify
+# CHANGE: your Linux username and the path where you cloned the project
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/travel-app
+EnvironmentFile=/opt/travel-app/deploy/.env.sh
+ExecStart=/opt/travel-app/venv/bin/gunicorn backend.wsgi:application \
+    --bind 127.0.0.1:8001 \
+    --workers 3 \
+    --timeout 120 \
+    --access-logfile /var/log/travel/access.log \
+    --error-logfile /var/log/travel/error.log
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NESPAK icon">
+  <defs>
+    <linearGradient id="nespakGradIcon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e6f5c"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="url(#nespakGradIcon)"/>
+  <rect x="14" y="16" width="7" height="32" rx="2" fill="#ffffff"/>
+  <rect x="43" y="16" width="7" height="32" rx="2" fill="#ffffff"/>
+  <polygon points="14,16 21,16 50,48 50,48 43,48" fill="#ffffff"/>
+  <rect x="12" y="48" width="40" height="3.5" rx="1.75" fill="#ffffff" opacity="0.85"/>
+</svg>

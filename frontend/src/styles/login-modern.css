@@ -1,0 +1,470 @@
+/* Redesigned sign-in — two-panel layout matching the official IEI template.
+   Palette: maroon #80011f / deep maroon #5c0016 / ink #14213d /
+   tints #fbeef0 #f6dfe4 #eec8d0 #e3a9b5 #a8334d / accent amber #e08a00 */
+
+.tms-login {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  color: #14213d;
+  background: #ffffff;
+}
+
+/* ---------- Left brand panel ---------- */
+.tms-brand {
+  flex: 1 1 520px;
+  background: #80011f;
+  color: #ffffff;
+  padding: 56px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.tms-brand-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tms-brand-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.tms-brand-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 520px;
+}
+
+.tms-brand-headline {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.tms-brand-tagline {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #f6dfe4;
+}
+
+.tms-ride-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tms-ride-box svg {
+  width: 100%;
+  height: 160px;
+  animation: tmsDrive 0.7s ease-out;
+}
+
+@keyframes tmsDrive {
+  from { transform: translateX(-40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tms-ride-box svg { animation: none; }
+}
+
+.tms-ride-caption {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 45px;
+}
+
+.tms-mode-tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.tms-mode-tab {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid #e3a9b5;
+  border-radius: 6px;
+  font-weight: 600;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tms-mode-tab.on {
+  background: #ffffff;
+  color: #80011f;
+}
+
+.tms-legal-note {
+  font-size: 13px;
+  color: #eec8d0;
+}
+
+/* ---------- Right sign-in panel ---------- */
+.tms-auth {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px;
+  box-sizing: border-box;
+  gap: 32px;
+  background: #faf9f5;
+}
+
+.tms-form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tms-form-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tms-form-head h1 {
+  margin: 0;
+  font-size: 30px;
+  color: #14213d;
+}
+
+.tms-form-head p {
+  margin: 0;
+  font-size: 15px;
+  color: #4a5870;
+}
+
+.tms-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tms-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+}
+
+.tms-label-row label {
+  font-weight: 600;
+  color: #14213d;
+}
+
+.tms-label-row a,
+.tms-forgot {
+  color: #80011f;
+  font-size: 13px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.tms-label-row a:hover,
+.tms-forgot:hover {
+  color: #5c0016;
+  text-decoration: underline;
+}
+
+.tms-input {
+  height: 48px;
+  border: 1px solid #6b7a90;
+  border-radius: 6px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #14213d;
+  background: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tms-input:focus {
+  outline: none;
+  border-color: #80011f;
+  box-shadow: 0 0 0 3px rgba(128, 1, 31, 0.15);
+}
+
+.tms-pass-wrap {
+  display: flex;
+  border: 1px solid #6b7a90;
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.tms-pass-wrap:focus-within {
+  border-color: #80011f;
+  box-shadow: 0 0 0 3px rgba(128, 1, 31, 0.15);
+}
+
+.tms-pass-wrap input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border: 0;
+  border-radius: 0;
+  padding: 0 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #14213d;
+  outline: none;
+}
+
+.tms-pass-toggle {
+  min-width: 64px;
+  border: 0;
+  background: transparent;
+  color: #80011f;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.tms-pass-toggle:hover {
+  color: #5c0016;
+}
+
+.tms-caps-hint {
+  font-size: 12px;
+  color: #a15c00;
+  background: #fdf0d5;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.tms-remember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  min-height: 44px;
+  color: #14213d;
+  cursor: pointer;
+}
+
+.tms-remember input {
+  width: 18px;
+  height: 18px;
+  accent-color: #80011f;
+}
+
+.tms-error {
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fdecec;
+  color: #8a1425;
+  border: 1px solid #f2c5cb;
+  animation: tmsFade 0.3s ease-out;
+}
+
+@keyframes tmsFade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tms-signin-btn {
+  height: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: #80011f;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s, transform 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tms-signin-btn:hover:not(:disabled) {
+  background: #5c0016;
+}
+
+.tms-signin-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.tms-signin-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.tms-loader-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  animation: tmsBounce 1.4s ease-in-out infinite;
+}
+
+.tms-loader-dot:nth-child(1) { animation-delay: -0.32s; }
+.tms-loader-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes tmsBounce {
+  0%, 80%, 100% { transform: scale(0.4); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.tms-help {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: #14213d;
+}
+
+.tms-help a {
+  color: #80011f;
+  text-decoration: none;
+}
+
+.tms-help a:hover {
+  color: #5c0016;
+  text-decoration: underline;
+}
+
+/* Quick-fill role chips (kept from the previous design, restyled) */
+.tms-quick {
+  border-top: 1px dashed #e3a9b5;
+  padding-top: 14px;
+}
+
+.tms-quick-label {
+  text-align: center;
+  font-size: 12px;
+  color: #4a5870;
+  margin-bottom: 10px;
+}
+
+.tms-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.tms-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #ffffff;
+  border: 1.5px solid #e5dede;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.tms-chip:hover {
+  background: #fbeef0;
+  border-color: #80011f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(128, 1, 31, 0.18);
+}
+
+.tms-chip.active {
+  background: #fbeef0;
+  border-color: #80011f;
+}
+
+.tms-chip-icon { font-size: 14px; }
+
+.tms-chip-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.tms-chip-text b {
+  font-size: 11px;
+  color: #14213d;
+}
+
+.tms-chip-text small {
+  font-size: 10px;
+  color: #4a5870;
+}
+
+/* Footer of the auth panel */
+.tms-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  font-size: 13px;
+  color: #4a5870;
+}
+
+.tms-footer a {
+  color: #80011f;
+  text-decoration: none;
+}
+
+.tms-footer a:hover {
+  color: #5c0016;
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .tms-brand {
+    padding: 40px 32px;
+    gap: 32px;
+  }
+  .tms-brand-headline {
+    font-size: 32px;
+  }
+  .tms-ride-box svg {
+    height: 120px;
+  }
+}
+
+@media (max-width: 620px) {
+  .tms-brand {
+    padding: 32px 24px;
+  }
+  .tms-brand-headline {
+    font-size: 27px;
+  }
+  .tms-mode-tabs {
+    display: none;
+  }
+  .tms-ride-box svg {
+    display: none;
+  }
+  .tms-ride-caption {
+    min-height: 0;
+  }
+}

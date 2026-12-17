@@ -1,0 +1,11 @@
+{
+  "name": "travel",
+  "version": "1.0.0",
+  "description": "A full-stack web application for managing prior approval requests for business travel. The portal supports a multi-level approval workflow with five distinct user roles.",
+  "main": "ecosystem.config.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}

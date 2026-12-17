@@ -1,0 +1,208 @@
+/* ===== Official printable document styles (NesPak letterhead) ===== */
+
+.print-logo {
+  height: 56px;
+  width: auto;
+}
+
+.print-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.print-header-text h2 {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.print-header-text span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* ---------- Print (paper) rendering ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 10mm 14mm 10mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .sidebar,
+  .header,
+  .actions-cell,
+  .no-print,
+  .section-header,
+  .status-summary {
+    display: none !important;
+  }
+
+  .main-content,
+  .page-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .page-container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Letterhead */
+  .print-header {
+    border-bottom: 3px solid #9b1b30;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+
+  .print-logo {
+    height: 64px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-header-text h2 {
+    font-size: 15pt;
+    font-weight: 700;
+    color: #1f2430;
+  }
+
+  .print-header-text span {
+    font-size: 9pt;
+    color: #444a55;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* Cards become formal bordered sections */
+  .detail-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #444 !important;
+    border-radius: 0 !important;
+    margin-bottom: 14px !important;
+    padding: 10px 12px !important;
+  }
+
+  .detail-card h3 {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #1f2430;
+    color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    margin: -10px -12px 10px -12px;
+    padding: 6px 12px;
+    border-radius: 0 !important;
+  }
+
+  .detail-grid,
+  .detail-grid-fields {
+    display: block !important;
+  }
+
+  .detail-field {
+    display: flex;
+    border-bottom: 1px solid #ccc;
+    padding: 5px 0;
+    break-inside: avoid;
+  }
+
+  .detail-field:last-child {
+    border-bottom: none;
+  }
+
+  .field-label {
+    flex: 0 0 220px;
+    font-weight: 700;
+    font-size: 10.5pt;
+  }
+
+  .field-value {
+    flex: 1;
+    font-size: 10.5pt;
+  }
+
+  /* Approval chain: convert timeline into a formal table look */
+  .approval-timeline {
+    display: block !important;
+    border: 1px solid #444;
+  }
+
+  .timeline-item {
+    display: flex !important;
+    align-items: stretch;
+    border-bottom: 1px solid #ccc;
+    background: none !important;
+  }
+
+  .timeline-item:last-child {
+    border-bottom: none;
+  }
+
+  .timeline-dot {
+    display: none;
+  }
+
+  .timeline-content {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 6px 10px;
+  }
+
+  .timeline-role {
+    flex: 0 0 240px;
+    font-weight: 700;
+    font-size: 10pt;
+    text-transform: capitalize;
+  }
+
+  .timeline-status {
+    flex: 0 0 110px;
+    font-size: 9.5pt;
+    background: none !important;
+    color: inherit !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .timeline-item.approved .timeline-status { color: #1b7a3e !important; font-weight: 700; }
+  .timeline-item.rejected .timeline-status { color: #b01212 !important; font-weight: 700; }
+  .timeline-item.pending  .timeline-status { color: #444a55 !important; }
+
+  .timeline-approver {
+    flex: 0 0 180px;
+    font-size: 10pt;
+  }
+
+  .timeline-comments {
+    flex: 1 1 100%;
+    font-size: 9.5pt;
+    font-style: italic;
+    margin: 0;
+  }
+
+  /* Formal footer note */
+  .page-container::after {
+    content: "This document is generated from the NESPAK Travel Management System and is valid for official record once signed.";
+    display: block;
+    margin-top: 20px;
+    padding-top: 6px;
+    border-top: 1px solid #444;
+    font-size: 8.5pt;
+    color: #444a55;
+  }
+}
