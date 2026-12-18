@@ -10,7 +10,8 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.AddField(
+        # driver_license_number is already created in 0005_vehicle_vehicleassignment_vehicle
+        migrations.AlterField(
             model_name='vehicle',
             name='driver_license_number',
             field=models.CharField(blank=True, max_length=50),

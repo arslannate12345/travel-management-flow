@@ -12,8 +12,29 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def _load_env_file(path: Path) -> None:
+    if not path.is_file():
+        return
+    for raw_line in path.read_text(encoding='utf-8').splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        key, value = line.split('=', 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
+            value = value[1:-1]
+        os.environ.setdefault(key, value)
+
+
+# Load local env files without overriding environment variables set by the host.
+_load_env_file(BASE_DIR / '.env.local')
+_load_env_file(BASE_DIR / '.env')
 
 # ------------------------------------------------------------------
 # Deployment settings are read from environment variables.
@@ -85,8 +106,16 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'backend.wsgi.application'
 
-# SQLite by default; set DJANGO_DB_* environment variables to switch to
-# PostgreSQL/MySQL on the server without touching this file.
+# Database configuration:
+# 1. Explicit DJANGO_DB_ENGINE env vars
+# 2. DATABASE_URL (or DATABASE_URL_UNPOOLED when DJANGO_USE_UNPOOLED_DB=1 for migrations)
+# 3. Local SQLite fallback
+_DATABASE_URL = (
+    os.environ.get('DATABASE_URL_UNPOOLED') or os.environ.get('DATABASE_URL')
+    if os.environ.get('DJANGO_USE_UNPOOLED_DB', '').lower() in ('1', 'true', 'yes')
+    else os.environ.get('DATABASE_URL')
+)
+
 if os.environ.get('DJANGO_DB_ENGINE'):
     DATABASES = {
         'default': {
@@ -103,6 +132,25 @@ if os.environ.get('DJANGO_DB_ENGINE'):
                 if os.environ['DJANGO_DB_ENGINE'] == 'django.db.backends.postgresql'
                 else {}
             ),
+        }
+    }
+elif _DATABASE_URL:
+    _parsed_db = urlparse(_DATABASE_URL)
+    _query_params = parse_qs(_parsed_db.query)
+    _db_options = {'sslmode': _query_params.get('sslmode', ['require'])[0]}
+    if 'channel_binding' in _query_params:
+        _db_options['channel_binding'] = _query_params['channel_binding'][0]
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': unquote(_parsed_db.path.lstrip('/')),
+            'USER': unquote(_parsed_db.username or ''),
+            'PASSWORD': unquote(_parsed_db.password or ''),
+            'HOST': _parsed_db.hostname or '',
+            'PORT': str(_parsed_db.port or 5432),
+            # Serverless / pooled connections should not hold persistent DB connections.
+            'CONN_MAX_AGE': 0,
+            'OPTIONS': _db_options,
         }
     }
 else:
