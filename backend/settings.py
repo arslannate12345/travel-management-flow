@@ -96,6 +96,13 @@ if os.environ.get('DJANGO_DB_ENGINE'):
             'PASSWORD': os.environ.get('DJANGO_DB_PASSWORD', ''),
             'HOST': os.environ.get('DJANGO_DB_HOST', ''),
             'PORT': os.environ.get('DJANGO_DB_PORT', ''),
+            # Serverless functions should not hold persistent DB connections.
+            'CONN_MAX_AGE': 0,
+            'OPTIONS': (
+                {'sslmode': os.environ.get('DJANGO_DB_SSLMODE', 'require')}
+                if os.environ['DJANGO_DB_ENGINE'] == 'django.db.backends.postgresql'
+                else {}
+            ),
         }
     }
 else:
@@ -136,7 +143,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = 'static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
+STATICFILES_DIRS = [BASE_DIR / 'backend' / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 MEDIA_URL = '/media/'
